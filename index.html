@@ -407,6 +407,59 @@
       .whatsapp span{display:none}
       .statement{padding:110px 0 100px}
     }
+
+    /* =========== Premium polish layer =========== */
+    @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+    /* metallic gold type */
+    .metal,.hero h1 .gold .char,.section-head h2 em,.pillar .n,.statement .w.g{
+      background:linear-gradient(180deg,#fff0c4 0%,#f7c862 32%,#d4911f 62%,#9a5f12 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero h1 .gold{filter:drop-shadow(0 6px 26px rgba(212,145,31,.35))}
+    .section-head h2 em .char,.section-head h2 em .word{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
+    /* film grain */
+    body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    /* hero: slow push-in + rotating light rays behind the logo */
+    .hero-bg{animation:kb 26s ease-in-out infinite alternate}
+    @keyframes kb{from{scale:1}to{scale:1.12}}
+    .hero-rays{position:absolute;inset:-22%;z-index:-2;border-radius:50%;pointer-events:none;opacity:.9;
+      background:repeating-conic-gradient(from 0deg,rgba(240,181,74,.24) 0 5deg,transparent 5deg 20deg);
+      -webkit-mask:radial-gradient(closest-side,#000 25%,transparent 72%);mask:radial-gradient(closest-side,#000 25%,transparent 72%);
+      animation:rays 60s linear infinite}
+    @keyframes rays{to{rotate:360deg}}
+    .hero-glow{animation:breathe 5s ease-in-out infinite}
+    @keyframes breathe{50%{opacity:.6;scale:1.08}}
+    /* buttons: gold glint + glow */
+    .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:1;pointer-events:none;
+      background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .9s var(--ease)}
+    .btn:hover::after{left:130%}
+    .btn:not(.btn-ghost):not(.btn-dark):not(.btn-line){box-shadow:0 10px 30px -10px rgba(212,145,31,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+    .btn:not(.btn-ghost):not(.btn-dark):not(.btn-line){background:linear-gradient(180deg,#f3bd55,#d4911f)}
+    /* service cards: travelling gold edge */
+    .card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+      background:conic-gradient(from var(--ang),transparent 0 62%,rgba(212,145,31,.2) 72%,#ffd88a 84%,transparent 92%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+      opacity:0;transition:opacity .6s;animation:edge 3.2s linear infinite}
+    .card:hover::after{opacity:1}
+    @keyframes edge{to{--ang:360deg}}
+    .card{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+    .card:hover{box-shadow:0 40px 80px -30px rgba(212,145,31,.28)}
+    /* soft gold auras in dark sections */
+    .aura{position:absolute;z-index:-1;width:min(70vw,900px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+      background:radial-gradient(closest-side,rgba(212,145,31,.13),rgba(212,145,31,.04) 55%,transparent);filter:blur(20px)}
+    .aura.l{left:-22%;top:10%}.aura.r{right:-22%;top:20%}
+    main > section{isolation:isolate}
+    main > section:not(.hero):not(.build):not(.process){overflow-x:clip}
+    /* gallery tiles: gold frame on hover */
+    .tile{transition:border-color .5s,box-shadow .5s}
+    .tile:hover{border-color:var(--line2);box-shadow:0 30px 70px -30px rgba(212,145,31,.4)}
+    /* ornamental divider: line — hammer · elephant · hammer — line */
+    .ornament{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold);padding:10px 0}
+    .ornament::before,.ornament::after{content:"";height:1px;flex:1;max-width:360px;background:linear-gradient(90deg,transparent,var(--gold))}
+    .ornament::after{background:linear-gradient(270deg,transparent,var(--gold))}
+    .ornament svg{width:28px;height:28px;opacity:.8}
+    .ornament svg.big{width:56px;height:56px;opacity:1;filter:drop-shadow(0 0 12px rgba(212,145,31,.55))}
+    @media (max-width:700px){.hero-rays{opacity:.35}body::after{opacity:.04}}
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
       .statement .w{opacity:1}
@@ -507,6 +560,7 @@
           <div class="hero-card" id="heroCard">
             <div class="hero-ring"></div>
             <div class="hero-ring r2"></div>
+            <div class="hero-rays" aria-hidden="true"></div>
             <div class="hero-glow"></div>
             <img class="hero-logo" src="assets/logo-line.png" alt="Steel Hammer Construction — an elephant swinging a Thor-style hammer inside a house frame. Engineering Strength. Building Trust." width="904" height="906" />
             <div class="hero-shine" aria-hidden="true"></div>
@@ -539,6 +593,7 @@
     </section>
 
     <!-- ============ SERVICES ============ -->
+    <div class="ornament wrap" aria-hidden="true"><svg><use href="#i-hammer"/></svg><svg class="big"><use href="#i-elephant"/></svg><svg><use href="#i-hammer"/></svg></div>
     <section id="services" style="padding-top:40px">
       <div class="eleph-mark" style="width:min(720px,90vw);right:-12%;top:4%"></div>
       <div class="wrap">
@@ -740,6 +795,7 @@
     </section>
 
     <!-- ============ WHAT WE BUILD ============ -->
+    <div class="ornament wrap" aria-hidden="true"><svg><use href="#i-hammer"/></svg><svg class="big"><use href="#i-elephant"/></svg><svg><use href="#i-hammer"/></svg></div>
     <section id="work" style="padding-top:60px">
       <div class="wrap">
         <div class="section-head">
@@ -785,6 +841,7 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
+    <div class="ornament wrap" aria-hidden="true"><svg><use href="#i-hammer"/></svg><svg class="big"><use href="#i-elephant"/></svg><svg><use href="#i-hammer"/></svg></div>
     <section id="contact" style="padding-top:20px">
       <div class="eleph-mark" style="width:min(560px,80vw);left:-10%;bottom:-6%"></div>
       <div class="wrap">
@@ -1213,6 +1270,16 @@
 
     /* ---------- WhatsApp pop ---------- */
     gsap.from('.whatsapp', { scale: 0, autoAlpha: 0, duration: .9, ease: 'back.out(2)', delay: 4 });
+
+    /* ---------- Polish: auras + ornaments ---------- */
+    [['.statement','r'],['#services','l'],['.about','r'],['#work','l'],['#contact','r']].forEach(([q,side]) => {
+      const sec = document.querySelector(q); if (!sec) return;
+      const a = document.createElement('div'); a.className = 'aura ' + side; a.setAttribute('aria-hidden','true'); sec.prepend(a);
+      gsap.fromTo(a, { yPercent: -20 }, { yPercent: 20, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    gsap.utils.toArray('.ornament').forEach(o => {
+      gsap.from(o.querySelectorAll('svg'), { scale: 0, rotate: -90, autoAlpha: 0, stagger: .12, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: o, start: 'top 90%' } });
+    });
 
     addEventListener('load', () => ScrollTrigger.refresh());
   })();
